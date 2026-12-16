@@ -103,9 +103,9 @@ const fetch = async (options: FetchOptions) => {
   let stakingRewards = 0n
   let rewardFees = 0n
   for (const event of epochEvents) {
-    const j = event.contents.json
-    stakingRewards += BigInt(j.new_sui_supply) - BigInt(j.old_sui_supply) - BigInt(j.boosted_reward_amount)
-    rewardFees += BigInt(j.reward_fee)
+    const json = event.contents.json
+    stakingRewards += BigInt(json.new_sui_supply) - BigInt(json.old_sui_supply) - BigInt(json.boosted_reward_amount)
+    rewardFees += BigInt(json.reward_fee)
   }
 
   const dailyFees = createBalances()
@@ -126,7 +126,7 @@ const fetch = async (options: FetchOptions) => {
 }
 
 const methodology = {
-  Fees: 'Staking rewards credited to vSUI holders plus stake and unstake fees paid by users.',
+  Fees: 'Staking rewards credited to vSUI holders plus stake and unstake fees paid by users. Rewards are measured from epoch supply growth and attributed to the day the epoch rollover is observed on-chain.',
   Revenue: 'Stake fees, unstake fees and the performance fee on staking rewards collected by Volo.',
   ProtocolRevenue: 'Stake fees, unstake fees and the performance fee on staking rewards collected by Volo.',
   SupplySideRevenue: 'Staking rewards credited to vSUI holders, including redistributed unstake fees.',
